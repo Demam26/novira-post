@@ -22,6 +22,21 @@
 <p class="notice" data-ar="معاينة للمراجعة: ربط TikTok والنشر الفعلي لا يعملان بعد — بانتظار موافقة TikTok على التطبيق وتدقيق Content Posting API. لن يُنشر أي شيء من هذه الشاشة الآن."
    data-en="Review preview: TikTok connection and actual publishing do not work yet — pending TikTok app approval and the Content Posting API audit. Nothing will be posted from this screen now."></p>
 
+<section class="card" aria-label="auth">
+  <div id="authLoggedOut">
+    <label for="authEmailInput" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+    <input type="email" id="authEmailInput" autocomplete="email">
+    <label for="authPasswordInput" data-ar="كلمة المرور" data-en="Password">كلمة المرور</label>
+    <input type="password" id="authPasswordInput" autocomplete="current-password">
+    <p><button class="btn" id="signInBtn" type="button" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</button>
+    <button class="btn ghost" id="signUpBtn" type="button" data-ar="إنشاء حساب" data-en="Create account">إنشاء حساب</button></p>
+  </div>
+  <div id="authLoggedIn" hidden>
+    <span data-ar="مسجل دخولك:" data-en="Signed in as:">مسجل دخولك:</span> <strong id="authEmail"></strong>
+    <button class="btn ghost" id="signOutBtn" type="button" data-ar="تسجيل الخروج" data-en="Sign out">تسجيل الخروج</button>
+  </div>
+</section>
+
 <!-- Account: nickname/avatar come from creator_info after OAuth. No account is connected in this preview. -->
 <section class="card" aria-label="account">
   <div class="account">
@@ -32,6 +47,7 @@
            data-en="Connect your TikTok account to show your name here before posting."></div>
     </div>
   </div>
+  <p><button class="btn ghost" id="deleteDataBtn" type="button" hidden data-ar="إلغاء ربط TikTok وحذف بياناتي" data-en="Disconnect TikTok and delete my data">إلغاء ربط TikTok وحذف بياناتي</button></p>
   <p><button class="btn ghost" id="connectBtn" type="button"
      data-ar="ربط حساب TikTok" data-en="Connect TikTok account">ربط حساب TikTok</button></p>
 </section>
@@ -94,6 +110,7 @@
 </form>
 </main>
 <footer>NOVIRA Post — <span data-ar="من تطوير" data-en="Developed by">من تطوير</span> Demam</footer>
+<script src="assets/config.js"></script>
 <script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 </body>
