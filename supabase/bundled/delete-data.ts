@@ -3,7 +3,6 @@
 // Generated from supabase/functions/delete-data/index.ts + _shared/tiktok.ts — same logic/security.
 // Secrets come ONLY from Supabase function env vars. Never hard-code keys.
 
-// ===== inlined _shared/tiktok.ts =====
 // Shared helpers for TikTok Content Posting API Edge Functions.
 // Secrets come ONLY from Supabase function env vars. Never hard-code keys,
 // never send TIKTOK_CLIENT_SECRET or tokens to the browser.
@@ -147,11 +146,17 @@ async function getValidAccessToken(userId: string): Promise<string> {
 }
 
 // Verify the caller's Supabase JWT and return their user id.
+// SUPABASE_ANON_KEY may not be injected into Edge Functions, so fall back
+// to SUPABASE_PUBLISHABLE_KEY, then SUPABASE_SERVICE_ROLE_KEY (server-side
+// only; it is sent only to Supabase Auth as the apikey, never to clients).
 async function requireUser(req: Request): Promise<string> {
   const auth = req.headers.get("Authorization") ?? "";
   if (!auth.startsWith("Bearer ")) throw new Error("Missing Authorization header");
+  const apikey = Deno.env.get("SUPABASE_ANON_KEY") ||
+    Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ||
+    requireEnv("SUPABASE_SERVICE_ROLE_KEY");
   const res = await fetch(`${requireEnv("SUPABASE_URL")}/auth/v1/user`, {
-    headers: { apikey: requireEnv("SUPABASE_ANON_KEY"), Authorization: auth },
+    headers: { apikey, Authorization: auth },
   });
   if (!res.ok) throw new Error("Invalid session");
   const user = await res.json();
