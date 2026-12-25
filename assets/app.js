@@ -83,7 +83,7 @@
   }
 
   // ---------- Backend API ----------
-  function api(path, body) {
+  function refreshSession(){var s=getSession();if(!s||!s.refresh_token)return Promise.reject(new Error('Session expired'));return fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:PUBLISHABLE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})}).then(function(r){return r.json().catch(function(){return{};}).then(function(d){if(!r.ok||!d.access_token)throw new Error(d.error_description||d.msg||'Session expired');setSession(d);return d;});});} function api(path, body, retried) {   function api(path, body, retried) {
     var s = getSession();
     if (!s) return Promise.reject(new Error(t("سجّل دخول أولاً.", "Sign in first.")));
     return fetch(API_BASE + path, {
@@ -96,7 +96,7 @@
       body: JSON.stringify(body || {})
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (data) {
-        if (!r.ok) throw new Error(data.error || ("HTTP " + r.status));
+        if (!r.ok) { if ((r.status === 401 || r.status === 403) && !retried) return refreshSession().then(function () { return api(path, body, true); }); throw new Error(data.error || ("HTTP " + r.status)); }
         return data;
       });
     });
