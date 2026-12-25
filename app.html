@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVIRA Post — Publish / شاشة النشر</title>
+<link rel="icon" href="assets/icon-1024.png"><link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">NOVIRA&nbsp;POST</a>
+  <nav>
+    <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="app.html" data-ar="شاشة النشر" data-en="Publish">شاشة النشر</a>
+    <a href="privacy.html" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a>
+    <a href="terms.html" data-ar="الشروط" data-en="Terms">الشروط</a>
+  </nav>
+  <div class="lang"><button data-lang="ar" aria-pressed="true">عربي</button><button data-lang="en" aria-pressed="false">EN</button></div>
+</header>
+<main>
+<h1 data-ar="نشر فيديو على TikTok" data-en="Publish a video to TikTok">نشر فيديو على TikTok</h1>
+
+<p class="notice" data-ar="معاينة للمراجعة: ربط TikTok والنشر الفعلي لا يعملان بعد — بانتظار موافقة TikTok على التطبيق وتدقيق Content Posting API. لن يُنشر أي شيء من هذه الشاشة الآن."
+   data-en="Review preview: TikTok connection and actual publishing do not work yet — pending TikTok app approval and the Content Posting API audit. Nothing will be posted from this screen now."></p>
+
+<!-- Account: nickname/avatar come from creator_info after OAuth. No account is connected in this preview. -->
+<section class="card" aria-label="account">
+  <div class="account">
+    <div class="avatar" id="avatar">?</div>
+    <div>
+      <strong id="nickname" data-ar="لا يوجد حساب مرتبط" data-en="No account connected">لا يوجد حساب مرتبط</strong>
+      <div class="muted" id="accountHint" data-ar="اربط حساب TikTok الخاص بك لعرض اسمك هنا قبل النشر."
+           data-en="Connect your TikTok account to show your name here before posting."></div>
+    </div>
+  </div>
+  <p><button class="btn ghost" id="connectBtn" type="button"
+     data-ar="ربط حساب TikTok" data-en="Connect TikTok account">ربط حساب TikTok</button></p>
+</section>
+
+<form id="publishForm" novalidate>
+<section class="card">
+  <label for="videoFile" data-ar="الفيديو" data-en="Video">الفيديو</label>
+  <input type="file" id="videoFile" accept="video/mp4,video/quicktime,video/webm">
+  <p class="muted" id="videoInfo"></p>
+  <video id="preview" controls playsinline></video>
+
+  <label for="caption" data-ar="الوصف" data-en="Caption">الوصف</label>
+  <textarea id="caption" maxlength="2200"
+    data-ph-ar="اكتب وصف الفيديو والهاشتاغات…" data-ph-en="Write your caption and hashtags…"
+    placeholder="اكتب وصف الفيديو والهاشتاغات…"></textarea>
+  <div class="count"><span id="captionCount">0</span>/2200</div>
+
+  <!-- Privacy: NO default selection. Options are replaced at runtime with
+       privacy_level_options returned by creator_info. -->
+  <label for="privacy" data-ar="من يمكنه مشاهدة هذا الفيديو؟" data-en="Who can watch this video?">من يمكنه مشاهدة هذا الفيديو؟</label>
+  <select id="privacy" required>
+    <option value="" selected disabled data-ar="اختر مستوى الخصوصية" data-en="Select privacy level">اختر مستوى الخصوصية</option>
+    <option value="PUBLIC_TO_EVERYONE" data-ar="الجميع (عام)" data-en="Everyone (public)">الجميع (عام)</option>
+    <option value="MUTUAL_FOLLOW_FRIENDS" data-ar="الأصدقاء (متابعة متبادلة)" data-en="Friends (mutual followers)">الأصدقاء (متابعة متبادلة)</option>
+    <option value="FOLLOWER_OF_CREATOR" data-ar="المتابعون" data-en="Followers">المتابعون</option>
+    <option value="SELF_ONLY" data-ar="أنا فقط (خاص)" data-en="Only me (private)">أنا فقط (خاص)</option>
+  </select>
+  <p class="muted" data-ar="لن يفعَّل زر النشر قبل اختيار الخصوصية بنفسك."
+     data-en="The Publish button stays disabled until you choose a privacy level yourself."></p>
+
+  <!-- Interaction toggles: OFF by default; creator must opt in.
+       Disabled entirely when creator_info reports them disabled for the account. -->
+  <div class="toggle"><span data-ar="السماح بالتعليقات" data-en="Allow comments">السماح بالتعليقات</span>
+    <input type="checkbox" id="allowComment"></div>
+  <div class="toggle"><span data-ar="السماح بـ Duet" data-en="Allow Duet">السماح بـ Duet</span>
+    <input type="checkbox" id="allowDuet"></div>
+  <div class="toggle"><span data-ar="السماح بـ Stitch" data-en="Allow Stitch">السماح بـ Stitch</span>
+    <input type="checkbox" id="allowStitch"></div>
+
+  <!-- Commercial content disclosure: OFF by default. -->
+  <div class="toggle"><span data-ar="هذا الفيديو يروّج لمنتج أو خدمة (محتوى تجاري)"
+      data-en="This video promotes a product or service (commercial content)">هذا الفيديو يروّج لمنتج أو خدمة (محتوى تجاري)</span>
+    <input type="checkbox" id="commercial"></div>
+  <div id="commercialOptions" hidden>
+    <div class="toggle"><span data-ar="علامتي التجارية (Your Brand)" data-en="Your Brand">علامتي التجارية (Your Brand)</span>
+      <input type="checkbox" id="brandOrganic"></div>
+    <div class="toggle"><span data-ar="محتوى مدعوم من جهة أخرى (Branded Content)" data-en="Branded Content">محتوى مدعوم من جهة أخرى (Branded Content)</span>
+      <input type="checkbox" id="brandContent"></div>
+    <p class="muted" data-ar="اختر واحداً على الأقل. سيظهر على الفيديو تصنيف المحتوى التجاري وفق قواعد TikTok، ولا يمكن نشر محتوى مدعوم بخصوصية «أنا فقط»."
+       data-en="Select at least one. TikTok will label the video as commercial content under its rules, and Branded Content cannot be posted as Only me."></p>
+  </div>
+
+  <p class="consent" data-ar="بالضغط على «نشر» أنت توافق على شروط استخدام TikTok وإرشادات المجتمع وتأكيد استخدام الموسيقى (Music Usage Confirmation) في TikTok، وتؤكد أنك تملك حقوق هذا الفيديو أو لديك إذن بنشره."
+     data-en="By tapping Publish, you agree to TikTok's Terms of Service, Community Guidelines and Music Usage Confirmation, and you confirm you own the rights to this video or have permission to post it."></p>
+
+  <button class="btn" id="publishBtn" type="submit" disabled
+    data-ar="نشر على TikTok" data-en="Publish to TikTok">نشر على TikTok</button>
+  <div id="status" role="status" aria-live="polite"></div>
+</section>
+</form>
+</main>
+<footer>NOVIRA Post — <span data-ar="من تطوير" data-en="Developed by">من تطوير</span> Demam</footer>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
