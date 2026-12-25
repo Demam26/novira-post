@@ -108,9 +108,9 @@
     FOLLOWER_OF_CREATOR: ["المتابعون", "Followers"],
     SELF_ONLY: ["أنا فقط (خاص)", "Only me (private)"]
   };
-  function loadCreatorInfo() {
+  function refreshSession() {     var session = getSession();     if (!session || !session.refresh_token) return Promise.resolve(session);     var expiresAt = session.expires_at ? session.expires_at * 1000 : 0;     if (expiresAt > Date.now() + 120000) return Promise.resolve(session);     return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {       method: "POST",       headers: { "Content-Type": "application/json", apikey: PUBLISHABLE_KEY },       body: JSON.stringify({ refresh_token: session.refresh_token })     }).then(function (res) {       return res.json().then(function (data) { return { ok: res.ok, data: data }; });     }).then(function (r) {       if (!r.ok || !r.data.access_token) return session;       var next = Object.assign({}, session, r.data);       saveSession(next);       return next;     }).catch(function () { return session; });   }   function loadCreatorInfo() {
     if (!CONFIGURED || !getSession()) return;
-    api("/creator-info", {}).then(function (info) {
+    refreshSession().then(function () { return api("/creator-info", {}); }).then(function (info) {
       $("nickname").textContent = info.creator_nickname || "";
       $("nickname").removeAttribute("data-ar"); $("nickname").removeAttribute("data-en");
       $("accountHint").textContent = t("هذا هو الحساب اللي رح يننشر عليه الفيديو.",
