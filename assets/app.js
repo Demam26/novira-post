@@ -197,9 +197,7 @@
     if (!CONFIGURED) return say(notConfigured(), "err");
     if (!getSession()) return say(t("سجّل دخول بحساب NOVIRA Post أولاً، بعدين اربط TikTok.",
                                      "Sign in to NOVIRA Post first, then connect TikTok."), "err");
-    api("/tiktok-oauth/ticket", {}).then(function (data) {
-      window.location.href = API_BASE + "/tiktok-oauth/start?ticket=" + encodeURIComponent(data.ticket);
-    }).catch(function (e) { say(e.message, "err"); });
+    window.location.href = API_BASE + "/tiktok-oauth?jwt=" + encodeURIComponent(getSession().access_token);
   });
 
   // ---------- Delete my data / revoke access ----------
@@ -292,7 +290,7 @@
   });
 
   renderAuth();
-  if (new URLSearchParams(window.location.search).get("connected") === "1") {
+  if (new URLSearchParams(window.location.search).get("connected") === "1" || new URLSearchParams(window.location.search).get("tiktok") === "connected") {
     say(t("تم ربط حساب TikTok.", "TikTok account connected."), "ok");
   }
   loadCreatorInfo();
