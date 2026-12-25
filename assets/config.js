@@ -4,6 +4,6 @@
 // in this file or anywhere in the frontend.
 window.NOVIRA_POST_CONFIG = {
   SUPABASE_URL: "https://xuyubvgjeujugtujjnel.supabase.co",
-  SUPABASE_PUBLISHABLE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1eXVidmdqZXVqdWd0dWpqbmVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNjAzMTIsImV4cCI6MjExMzYzNjMxMn0.mzQnnutjKa_zWcrfC_aZsXoRGB79bte1YvIILZxL5uq",
+  SUPABASE_PUBLISHABLE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1eXVidmdqZXVqdWd0dWpqbmVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNjAzMTIsImV4cCI6MjExMzYzNjMxMn0.mzQnnutjKa_zVrrfC_aZsXoRGB79bte1YvIILZxL5uc",
   API_BASE: ""
 };
