@@ -8,7 +8,7 @@
   "use strict";
   var cfg = window.NOVIRA_POST_CONFIG || {};
   var SUPABASE_URL = (cfg.SUPABASE_URL || "").replace(/\/$/, "");
-  var PUBLISHABLE_KEY = cfg.SUPABASE_PUBLISHABLE_KEY || "";
+  var PUBLISHABLE_KEY = cfg.SUPABASE_PUBLISHABLE_KEY || cfg.SUPABASE_ANON_KEY || "";
   var API_BASE = (cfg.API_BASE || (SUPABASE_URL ? SUPABASE_URL + "/functions/v1" : "")).replace(/\/$/, "");
   var CONFIGURED = Boolean(SUPABASE_URL && PUBLISHABLE_KEY && API_BASE);
   var SESSION_KEY = "novira-post-session";
