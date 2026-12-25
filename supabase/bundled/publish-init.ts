@@ -7,8 +7,25 @@
 // Shared helpers for TikTok Content Posting API Edge Functions.
 // Secrets come ONLY from Supabase function env vars. Never hard-code keys,
 // never send TIKTOK_CLIENT_SECRET or tokens to the browser.
+// APP_ORIGIN is the app base URL and may include a path
+// (e.g. https://demam26.github.io/novira-post) because it is also used for
+// post-OAuth redirects. A CORS Allow-Origin value must be an origin only
+// (scheme + host + port, no path), so derive it via new URL(...).origin.
+// Missing/malformed values fail closed ("null" matches no real origin)
+// instead of opening CORS to every site.
+function corsOriginFrom(appOrigin: string | undefined): string {
+  if (!appOrigin) return "null";
+  if (appOrigin === "*") return "*"; // explicit opt-in only
+  try {
+    const origin = new URL(appOrigin).origin;
+    return origin === "null" ? "null" : origin;
+  } catch {
+    return "null";
+  }
+}
+
 const corsHeaders = {
-  "Access-Control-Allow-Origin": Deno.env.get("APP_ORIGIN") ?? "*",
+  "Access-Control-Allow-Origin": corsOriginFrom(Deno.env.get("APP_ORIGIN")),
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
 };
