@@ -43,7 +43,7 @@
   function authFetch(path, body) {
     return fetch(SUPABASE_URL + "/auth/v1" + path, {
       method: "POST",
-      headers: { apikey: PUBLISHABLE_KEY, "Content-Type": "application/json" },
+      headers: { apikey: PUBLISHABLE_KEY, Authorization: "Bearer " + PUBLISHABLE_KEY, "Content-Type": "application/json" },
       body: JSON.stringify(body)
     }).then(function (r) {
       return r.json().then(function (data) {
